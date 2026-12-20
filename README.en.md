@@ -1,0 +1,79 @@
+<h1 align="center">
+  <img src="docs/banner.svg" width="100%" alt="Win11 Tweaker — Windows 11 · WinUI 3 · .NET 8">
+</h1>
+
+<p align="center">
+  <strong><a href="https://github.com/iandiv/Win11Tweaker/releases/tag/v2.0.1">Download x64</a></strong> ·
+  <a href="#settings">9 settings</a> ·
+  <a href="#build">Build</a> ·
+  <a href="README.md" lang="ru">Русский</a>
+</p>
+
+**Win11 Tweaker** puts nine Windows 11 settings in one window. Bring back the classic right-click menu, hide desktop icons before sharing your screen, or change the case of selected text with a keyboard shortcut.
+
+<details>
+<summary>See the app</summary>
+
+<p align="center">
+  <img src="docs/preview.png" width="460" alt="Win11 Tweaker in dark mode with Desktop and File Explorer settings">
+</p>
+</details>
+
+## First run
+
+1. Open [IanDiv’s v2.0.1 release](https://github.com/iandiv/Win11Tweaker/releases/tag/v2.0.1). Under **Assets**, download the file ending in `win-x64.zip` and extract the entire archive.
+2. Create a Windows restore point. The app edits the registry and requests administrator privileges.
+3. Run `win-x64\publish\Win11 Tweaker.exe`. Try **Compact View**. Open a folder with a long list of files in File Explorer and compare the spacing between rows.
+
+> [!WARNING]
+> The release notes say Microsoft Defender may flag `Clean Desktop.exe`. If you see a warning, keep protection enabled and verify the file before running it.
+
+## Settings
+
+The switches appear in the same order as in the app.
+
+| Switch | What it does |
+| --- | --- |
+| **Case Converter** | Select text and press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd> to change its case. To reassign the shortcut, click the pencil, press the new keys and choose **Save**. |
+| **Clean Desktop** | Double-click the desktop background to hide or show icons. |
+| **Classic Context Menu** | Restores the classic right-click menu. Restart File Explorer to apply the change. |
+| **Compact View** | Reduces spacing between rows so you can see more files at once in File Explorer. |
+| **Details Pane** | Adds a Details pane command to the File Explorer context menu. |
+| **Disable Web Search** | Removes web suggestions from Start menu search. Sign out and back in to apply the change. |
+| **Disable Lock Screen** | Takes you straight to the sign-in screen. Your sign-in requirements stay the same. |
+| **Print Screen Sound** | Plays a sound when you press <kbd>PrtSc</kbd>. |
+| **Disable Background Apps** | Restricts background activity for the current user’s apps. Sign out and back in to apply the change. |
+
+> [!TIP]
+> Save your work before signing out. **I'll do it later** postpones signing out or restarting File Explorer. The app has already written the registry change by then.
+
+## Undo changes
+
+Turn off the switches you used **before deleting the folder**. This is especially important for **Case Converter** and **Clean Desktop**. Enabling either helper adds it to the current user’s startup apps.
+
+<details>
+<summary>Why does Windows behave differently from what the switches show?</summary>
+
+- Win11 Tweaker loads switch positions from `settings.ini` next to the executable. Deleting this file leaves registry changes in place.
+- Check `log.txt` in the same folder for registry operations and errors.
+- If you had custom values before using the app, turning a switch off may not restore them. Use a backup if you need the exact previous values.
+
+</details>
+
+## Build
+
+On Windows, install the **.NET 8 SDK** and **Visual Studio 2022** with WinUI 3 development tools and the Windows SDK. Run these commands in PowerShell.
+
+```powershell
+git clone https://github.com/Mil1n/Win11Tweaker.git
+cd Win11Tweaker
+.\publish.bat
+```
+
+The [build script](publish.bat) publishes a self-contained Windows x64 build. Look for the `publish` folder under `Win11 Tweaker\bin`. Keep that folder intact so the app can find its libraries and helpers.
+
+To debug, open [Win11 Tweaker.sln](Win11%20Tweaker.sln), select **Debug · x64** and choose the **Win11 Tweaker (Unpackaged)** profile.
+
+---
+
+Code and [app preview](https://github.com/iandiv/Win11Tweaker/tree/gh-pages) by [IanDiv](https://github.com/iandiv/Win11Tweaker) · [MIT license](LICENSE) · [Report an issue](https://github.com/Mil1n/Win11Tweaker/issues)

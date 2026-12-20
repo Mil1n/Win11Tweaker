@@ -1,54 +1,79 @@
-# Win11 Tweaker
-A Free & Powerful Tool for Personalizing and Enhancing Windows 11  
+<h1 align="center">
+  <img src="docs/banner.svg" width="100%" alt="Win11 Tweaker — Windows 11 · WinUI 3 · .NET 8">
+</h1>
 
-![icon](https://github.com/user-attachments/assets/41e0dc88-ec6f-484a-8be7-0a82470a3b68)
+<p align="center">
+  <strong><a href="https://github.com/iandiv/Win11Tweaker/releases/tag/v2.0.1">Скачать x64</a></strong> ·
+  <a href="#настройки">9 настроек</a> ·
+  <a href="#сборка">Сборка</a> ·
+  <a href="README.en.md" lang="en">English</a>
+</p>
 
-## Features
-Win11 Tweaker allows you to customize and optimize Windows 11 with ease.
+В **Win11 Tweaker** девять настроек Windows 11 собраны в одном окне. Верните классическое меню по правому клику, спрячьте значки перед показом экрана или смените регистр выделенного текста по горячей клавише.
 
-| Feature | Description |
-|---------|------------|
-| **Case Converter** 🆕 | Convert text to different text cases. |
-| **Clean Desktop** 🆕 | Hide icons by double-clicking on the desktop. |
-| **Disable Background Apps** 🆕 | Prevent apps from running in the background. |
-| **Classic Context Menu** | Restore the classic right-click menu for a familiar user experience. |
-| **Compact View** | Enable or disable compact view in File Explorer. |
-| **Details Pane in Context Menu** | Add a Details Pane to File Explorer's right-click menu. |
-| **Disable Web Search** | Remove web search results from the Start menu. |
-| **Disable Lock Screen** | Skip the Windows 11 lock screen and go directly to login. |
-| **Print Screen Sound Notification** | Play a sound when pressing the Print Screen key. |
+<details>
+<summary>Посмотреть окно приложения</summary>
 
+<p align="center">
+  <img src="docs/preview.png" width="460" alt="Окно Win11 Tweaker в тёмной теме с настройками рабочего стола и Проводника">
+</p>
+</details>
 
-## Preview
+## Первый запуск
 
-![explorer_YbnD4X6zWL](https://github.com/user-attachments/assets/8b840c18-ac27-462d-816d-515a4b8fd008)
+1. Откройте [релиз v2.0.1 от IanDiv](https://github.com/iandiv/Win11Tweaker/releases/tag/v2.0.1). В разделе **Assets** скачайте файл с окончанием `win-x64.zip` и распакуйте архив целиком.
+2. Создайте точку восстановления Windows. Приложение меняет реестр и запрашивает права администратора.
+3. Запустите `win-x64\publish\Win11 Tweaker.exe`. Попробуйте **Compact View**. Откройте в Проводнике папку с длинным списком файлов и сравните расстояние между строками.
 
-## Download
-📥 Get the latest version from the [Releases](https://github.com/iandiv/Win11Tweaker/releases) page.
+> [!WARNING]
+> Автор релиза сообщает, что Microsoft Defender может заблокировать `Clean Desktop.exe`. Если появится предупреждение, оставьте защиту включённой и не запускайте файл до проверки.
 
-## Reviews & Mentions 🌟
-Win11 Tweaker has been featured on various tech sites:
+## Настройки
 
-- [Softpedia](https://www.softpedia.com/get/Tweak/System-Tweak/Win11-Tweaker.shtml)
-- [MajorGeeks](https://www.majorgeeks.com/files/details/win11_tweaker.html)
-- [FileCR](https://filecr.com/windows/win11-tweaker/)
-- [Instalki.pl](https://www.instalki.pl/download/programy/windows/narzedzia/narzedzia-systemowe/win11_tweaker/)
-- [Pesktop](https://pesktop.com/en/windows/win11-tweaker)
-- [KaranPC](https://karanpc.com/win11-tweaker-free-download/)
-- [Softaro](https://softaro.jp/win11-tweaker/)
-- [RSload.net](https://rsload.net/soft/optimization/40035-win11-tweaker.html)
-- [Dwrean.net](https://www.dwrean.net/2023/09/win11-tweaker-windows-11.html)
-- [Taiwebs](https://en.taiwebs.com/windows/download-win11-tweaker-10066.html)
-- [Donkichirou Blog](https://donkichirou.blog.fc2.com/blog-entry-354.html?sp)
+Переключатели перечислены в том же порядке, что и в приложении.
 
-## Support the Project ❤️
-If you find Win11 Tweaker useful, consider supporting its development:  
-👉 [Buy me a coffee on Ko-Fi ☕](https://ko-fi.com/iandiv)
+| Переключатель | Что изменится |
+| --- | --- |
+| **Case Converter** | Выделите текст и нажмите <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd>, чтобы сменить регистр. Чтобы задать своё сочетание, нажмите на карандаш, затем нужные клавиши и **Save**. |
+| **Clean Desktop** | Двойной щелчок по фону рабочего стола скрывает или показывает значки. |
+| **Classic Context Menu** | Возвращает классическое контекстное меню. Потребуется перезапустить Проводник. |
+| **Compact View** | Уменьшает расстояние между строками в Проводнике, чтобы на экране помещалось больше файлов. |
+| **Details Pane** | Добавляет в контекстное меню Проводника команду для панели сведений. |
+| **Disable Web Search** | Убирает веб-подсказки из поиска в меню «Пуск». Потребуется заново войти в систему. |
+| **Disable Lock Screen** | Сразу открывает экран входа. Проверка пароля или PIN-кода сохраняется. |
+| **Print Screen Sound** | Включает звуковой сигнал при нажатии <kbd>PrtSc</kbd>. |
+| **Disable Background Apps** | Ограничивает фоновую работу приложений для текущего пользователя. Потребуется заново войти в систему. |
 
-## Contribute
-Win11 Tweaker is open-source, and community contributions are welcome! Feel free to report issues, suggest new features, or submit improvements.
+> [!TIP]
+> Перед выходом из системы сохраните работу. Кнопка **I'll do it later** откладывает выход или перезапуск Проводника. Саму настройку приложение меняет до появления диалога.
 
-## Disclaimer
-Win11 Tweaker is a third-party tool **not affiliated with Microsoft Corporation**. Use it at your own risk. Always create a system restore point before applying changes.
+## Как вернуть настройки
 
-© 2025 | **IanDiv**
+Выключите нужные переключатели **до удаления папки**. Это особенно важно для **Case Converter** и **Clean Desktop**. При включении они добавляются в автозагрузку текущего пользователя.
+
+<details>
+<summary>Что делать, если переключатель и поведение Windows не совпадают?</summary>
+
+- Состояния переключателей хранятся в `settings.ini` рядом с приложением. При запуске Win11 Tweaker читает этот файл. Удаление файла не отменяет правки реестра.
+- Проверьте `log.txt` в той же папке. Туда приложение записывает результаты работы с реестром и ошибки.
+- Если до запуска уже были заданы свои значения, выключение переключателя может их не вернуть. Для точного отката используйте резервную копию.
+
+</details>
+
+## Сборка
+
+На Windows установите **.NET 8 SDK** и **Visual Studio 2022** с компонентами для разработки WinUI 3 и Windows SDK. Откройте PowerShell и выполните три команды.
+
+```powershell
+git clone https://github.com/Mil1n/Win11Tweaker.git
+cd Win11Tweaker
+.\publish.bat
+```
+
+[Скрипт](publish.bat) собирает автономную версию для Windows x64. В каталоге `Win11 Tweaker\bin` найдите папку `publish`. Переносите её целиком вместе с библиотеками и вспомогательными программами.
+
+Для отладки откройте [Win11 Tweaker.sln](Win11%20Tweaker.sln), выберите **Debug · x64** и профиль **Win11 Tweaker (Unpackaged)**.
+
+---
+
+Автор проекта — [IanDiv](https://github.com/iandiv/Win11Tweaker) · [Источник иллюстрации](https://github.com/iandiv/Win11Tweaker/tree/gh-pages) · [Лицензия MIT](LICENSE) · [Сообщить об ошибке](https://github.com/Mil1n/Win11Tweaker/issues)

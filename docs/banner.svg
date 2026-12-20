@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360"
+     role="img" aria-labelledby="title description" font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Win11 Tweaker</title>
+  <desc id="description">Windows 11 · WinUI 3 · .NET 8. Clean Desktop, Classic Context Menu and Compact View switches.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="1280" height="360" rx="28"/></clipPath>
+    <linearGradient id="night" x2="1" y2=".24">
+      <stop stop-color="#101525"/>
+      <stop offset=".48" stop-color="#101b39"/>
+      <stop offset="1" stop-color="#242057"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#1b91ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#1944d8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon" x1="0" y1=".85" x2="1" y2=".25">
+      <stop stop-color="#147aff" stop-opacity="0"/>
+      <stop offset=".37" stop-color="#1c70ff"/>
+      <stop offset=".63" stop-color="#83e9ff"/>
+      <stop offset="1" stop-color="#795bff"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".95" y2=".45">
+      <stop stop-color="#273b64"/>
+      <stop offset="1" stop-color="#252343"/>
+    </linearGradient>
+    <linearGradient id="tile" x2=".3" y2="1">
+      <stop stop-color="#6ceaff"/>
+      <stop offset="1" stop-color="#2282ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-70%" width="150%" height="260%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#020522" flood-opacity=".5"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="360" fill="url(#night)"/>
+    <ellipse cx="876" cy="272" rx="525" ry="428" fill="url(#glow)"/>
+    <g fill="none" stroke="url(#ribbon)">
+      <path d="M408 506C959 461 550 39 1142 -72" stroke-width="155" opacity=".14"/>
+      <path d="M343 439C890 427 618 71 1029 -44" stroke-width="2" opacity=".7"/>
+      <path d="M395 477C956 438 584 62 1082 -55" stroke-width="45" opacity=".36"/>
+      <path d="M506 466C940 412 639 62 1118 -49" stroke-width="4" opacity=".85"/>
+      <path d="M382 469C756 275 1201 546 1343 46" stroke-width="104" opacity=".52"/>
+      <path d="M349 460C730 245 1184 493 1323 21" stroke-width="3" opacity=".85"/>
+    </g>
+
+    <!-- Project mark and wordmark -->
+    <g transform="translate(78 61)">
+      <rect width="32" height="32" rx="8" fill="#9daec6"/>
+      <rect y="36" width="32" height="32" rx="8" fill="#f1f8ff"/>
+      <rect x="36" y="36" width="32" height="32" rx="8" fill="#7386a3"/>
+      <rect x="32" y="-2" width="36" height="36" rx="3" transform="rotate(45 50 16)" fill="url(#tile)" stroke="#10162a" stroke-width="3"/>
+    </g>
+    <text x="73" y="222" font-size="82" font-weight="700" letter-spacing="-2.6" textLength="545" lengthAdjust="spacingAndGlyphs" fill="#f7faff">Win11 Tweaker</text>
+    <g font-size="25" fill="#c2d5f1">
+      <text x="78" y="284">Windows 11</text>
+      <circle cx="238" cy="276" r="3" fill="#68cfff"/>
+      <text x="262" y="284">WinUI 3</text>
+      <circle cx="378" cy="276" r="3" fill="#68cfff"/>
+      <text x="402" y="284">.NET 8</text>
+    </g>
+
+    <!-- Three controls from the home screen -->
+    <g fill="#e1eaff" font-size="23">
+      <g transform="translate(752 45)">
+        <rect width="422" height="76" rx="17" fill="url(#glass)" stroke="#6177a9" filter="url(#shadow)"/>
+        <g transform="translate(28 25)" stroke="#88d8ff" stroke-width="2.4" fill="none" stroke-linecap="round">
+          <rect y="1" width="28" height="20" rx="3"/>
+          <path d="M14 21v5M6 26h16"/>
+        </g>
+        <text x="78" y="46">Clean Desktop</text>
+        <rect x="337" y="23" width="58" height="30" rx="15" fill="#bac1ff"/>
+        <circle cx="380" cy="38" r="10" fill="#171833"/>
+      </g>
+      <g transform="translate(686 136)">
+        <rect width="480" height="88" rx="19" fill="url(#glass)" stroke="#9cdfff" stroke-width="2" filter="url(#shadow)"/>
+        <path d="M30 33l4 4 7-8m7 4h15M30 45l4 4 7-8m7 4h15M30 57l4 4 7-8m7 4h15"
+              fill="none" stroke="#88d8ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="83" y="53" textLength="264" lengthAdjust="spacingAndGlyphs" font-size="25" fill="#fff" font-weight="600">Classic Context Menu</text>
+        <rect x="387" y="27" width="64" height="34" rx="17" fill="#85e1ff"/>
+        <circle cx="434" cy="44" r="11" fill="#14203e"/>
+      </g>
+      <g transform="translate(782 239)">
+        <rect width="422" height="76" rx="17" fill="url(#glass)" stroke="#6676b6" filter="url(#shadow)"/>
+        <path d="M27 27h29M27 38h29M27 49h29" stroke="#88d8ff" stroke-width="2.7" stroke-linecap="round"/>
+        <text x="78" y="46">Compact View</text>
+        <rect x="337" y="23" width="58" height="30" rx="15" stroke="#b3bfda" stroke-width="2" fill="none"/>
+        <circle cx="352" cy="38" r="9" fill="#d0dcf2"/>
+      </g>
+    </g>
+    <path d="M1119 188l45 33-22 3 12 23-11 6-12-24-15 17z" fill="#fff" stroke="#101932" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>
