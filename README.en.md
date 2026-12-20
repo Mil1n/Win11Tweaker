@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  <strong><a href="https://github.com/iandiv/Win11Tweaker/releases/tag/v2.0.1">Download x64</a></strong> ·
+  <strong><a href="https://github.com/Mil1n/Win11Tweaker/releases/tag/v2.0.1">Download x64</a></strong> ·
   <a href="#settings">9 settings</a> ·
   <a href="#build">Build</a> ·
   <a href="README.md" lang="ru">Русский</a>
@@ -21,7 +21,7 @@
 
 ## First run
 
-1. Open [IanDiv’s v2.0.1 release](https://github.com/iandiv/Win11Tweaker/releases/tag/v2.0.1). Under **Assets**, download the file ending in `win-x64.zip` and extract the entire archive.
+1. Open [the v2.0.1 release](https://github.com/Mil1n/Win11Tweaker/releases/tag/v2.0.1). Under **Assets**, download the file ending in `win-x64.zip` and extract the entire archive.
 2. Create a Windows restore point. The app edits the registry and requests administrator privileges.
 3. Run `win-x64\publish\Win11 Tweaker.exe`. Try **Compact View**. Open a folder with a long list of files in File Explorer and compare the spacing between rows.
 

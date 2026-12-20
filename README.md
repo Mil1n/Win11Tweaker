@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  <strong><a href="https://github.com/iandiv/Win11Tweaker/releases/tag/v2.0.1">Скачать x64</a></strong> ·
+  <strong><a href="https://github.com/Mil1n/Win11Tweaker/releases/tag/v2.0.1">Скачать x64</a></strong> ·
   <a href="#настройки">9 настроек</a> ·
   <a href="#сборка">Сборка</a> ·
   <a href="README.en.md" lang="en">English</a>
@@ -21,12 +21,12 @@
 
 ## Первый запуск
 
-1. Откройте [релиз v2.0.1 от IanDiv](https://github.com/iandiv/Win11Tweaker/releases/tag/v2.0.1). В разделе **Assets** скачайте файл с окончанием `win-x64.zip` и распакуйте архив целиком.
+1. Откройте [релиз v2.0.1](https://github.com/Mil1n/Win11Tweaker/releases/tag/v2.0.1). В разделе **Assets** скачайте файл с окончанием `win-x64.zip` и распакуйте архив целиком.
 2. Создайте точку восстановления Windows. Приложение меняет реестр и запрашивает права администратора.
 3. Запустите `win-x64\publish\Win11 Tweaker.exe`. Попробуйте **Compact View**. Откройте в Проводнике папку с длинным списком файлов и сравните расстояние между строками.
 
 > [!WARNING]
-> Автор релиза сообщает, что Microsoft Defender может заблокировать `Clean Desktop.exe`. Если появится предупреждение, оставьте защиту включённой и не запускайте файл до проверки.
+> IanDiv сообщает, что Microsoft Defender может заблокировать `Clean Desktop.exe`. Если появится предупреждение, оставьте защиту включённой и не запускайте файл до проверки.
 
 ## Настройки
 
