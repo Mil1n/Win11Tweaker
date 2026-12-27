@@ -77,3 +77,7 @@ cd Win11Tweaker
 ---
 
 Автор проекта — [IanDiv](https://github.com/iandiv/Win11Tweaker) · [Источник иллюстрации](https://github.com/iandiv/Win11Tweaker/tree/gh-pages) · [Лицензия MIT](LICENSE) · [Сообщить об ошибке](https://github.com/Mil1n/Win11Tweaker/issues)
+
+## Авторство доработок
+
+Доработка и сопровождение этой версии: **Mil1n**. Авторские права на собственные оригинальные доработки: © 2026 Mil1n. [Исходная лицензия](LICENSE) остаётся в силе. [Авторство и условия для собственных материалов](LICENSE-MIL1N.md).
