@@ -77,3 +77,15 @@ To debug, open [Win11 Tweaker.sln](Win11%20Tweaker.sln), select **Debug · x64**
 ---
 
 Code and [app preview](https://github.com/iandiv/Win11Tweaker/tree/gh-pages) by [IanDiv](https://github.com/iandiv/Win11Tweaker) · [MIT license](LICENSE) · [Report an issue](https://github.com/Mil1n/Win11Tweaker/issues)
+
+
+## Read saved switch states without launching Tweaker
+
+`tools/settings_snapshot.py` provides a local, read-only view or comparison of two `settings.ini` files. It reports only the nine known keys from the `[Toggles]` section, marking missing and malformed values separately. Saved states do **not** prove the current state of Windows.
+
+```powershell
+py tools/settings_snapshot.py "win-x64/publish/settings.ini"
+py tools/settings_snapshot.py "before.ini" --compare "after.ini"
+```
+
+Keep a copy of the original INI yourself before changing settings. The tool does not import, apply, or write settings and needs no administrator privileges. Requires Python 3.10+ and no packages. Tests: `cd tools; py -m unittest -v test_settings_snapshot.py`.
