@@ -19,6 +19,21 @@
 </p>
 </details>
 
+## MIL1N Windows Studio
+
+A standalone, non-elevated diagnostics and personalization companion. The original Win11 Tweaker is unchanged.
+
+**[Download Windows Studio (x64)](https://github.com/Mil1n/Win11Tweaker/releases/tag/windows-studio-v1.0.0)** · [Documentation](tools/windows-studio/README.md)
+
+- CPU, memory, busiest GPU engine, disk and process diagnostics.
+- Before/during gaming comparisons, without changing game settings.
+- Read-only Run/RunOnce and Startup folder inventory.
+- Gaming layout, Work and custom visual profiles with preview.
+- Local backup journal and conflict-aware restore for three supported preferences.
+- RU/EN, dark/light themes and explicit local JSON report export.
+
+Visual profiles do not promise FPS improvements or disable security, services or game settings. No telemetry.
+
 ## First run
 
 1. Open [the v2.0.1 release](https://github.com/Mil1n/Win11Tweaker/releases/tag/v2.0.1). Under **Assets**, download the file ending in `win-x64.zip` and extract the entire archive.
