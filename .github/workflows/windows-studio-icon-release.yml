@@ -1,0 +1,87 @@
+name: Windows Studio icon release 1.0.1
+on:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/windows-studio-icon-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Install build dependencies
+        run: |
+          python -m pip install -r tools/windows-studio/requirements.txt pyinstaller==6.12.0
+      - name: Verify unit tests and Windows entrypoint
+        run: |
+          python -m unittest discover -s tools -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s tools/windows-studio -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/windows-studio/studio.py --smoke
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/windows-studio/studio.py --diagnostics-test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build native Windows package
+        run: |
+          python -m PyInstaller --noconfirm --clean --windowed --onedir --icon tools/windows-studio/icon.ico --name "MIL1N Windows Studio" tools/windows-studio/studio.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exe = "dist/MIL1N Windows Studio/MIL1N Windows Studio.exe"
+          foreach ($arg in @("--smoke","--diagnostics-test")) {
+            $p = Start-Process -FilePath $exe -ArgumentList $arg -PassThru -Wait
+            if ($p.ExitCode -ne 0) { throw "Packaged test failed: $arg ($($p.ExitCode))" }
+          }
+      - name: Package and checksums
+        run: |
+          $out = "dist/MIL1N Windows Studio"
+          Copy-Item tools/windows-studio/icon.svg "$out/icon.svg"
+          Copy-Item tools/windows-studio/README.md "$out/README.md"
+          Copy-Item LICENSE-MIL1N.md "$out/LICENSE-MIL1N.md"
+          Copy-Item LICENSE "$out/UPSTREAM-LICENSE"
+          @'
+          import importlib.metadata as md, pathlib, shutil, sys
+          dest=pathlib.Path("dist/MIL1N Windows Studio/Third-party licenses")
+          dest.mkdir(parents=True,exist_ok=True)
+          for package in ("psutil","pyinstaller","pyinstaller-hooks-contrib","altgraph","packaging","pefile","pywin32-ctypes","setuptools"):
+              try: d=md.distribution(package)
+              except md.PackageNotFoundError: continue
+              for f in d.files or []:
+                  if ".dist-info" in str(f) and any(x in f.name.lower() for x in ("license","copying","notice")):
+                      src=d.locate_file(f)
+                      if src.is_file(): shutil.copyfile(src,dest/(package+"-"+f.name))
+          prefix=pathlib.Path(sys.base_prefix)
+          for name in ("LICENSE.txt","LICENSE"):
+              p=prefix/name
+              if p.is_file(): shutil.copyfile(p,dest/("Python-"+name))
+          for p in (prefix/"tcl").glob("*/license.terms"):
+              shutil.copyfile(p,dest/(p.parent.name+"-license.terms"))
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Compress-Archive -Path "$out/*" -DestinationPath MIL1N_Windows_Studio_win-x64.zip
+          $hash = (Get-FileHash MIL1N_Windows_Studio_win-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  MIL1N_Windows_Studio_win-x64.zip" | Set-Content -Encoding ascii MIL1N_Windows_Studio_win-x64.zip.sha256
+          Expand-Archive MIL1N_Windows_Studio_win-x64.zip -DestinationPath verified-package
+          $p = Start-Process -FilePath "verified-package/MIL1N Windows Studio.exe" -ArgumentList "--smoke" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "ZIP smoke failed" }
+      - name: Publish separate release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "windows-studio-v1.0.1"
+          gh release view $tag --repo "$env:GITHUB_REPOSITORY" 2>$null
+          if ($LASTEXITCODE -eq 0) { throw "Release already exists; refusing to overwrite." }
+          gh release create $tag MIL1N_Windows_Studio_win-x64.zip MIL1N_Windows_Studio_win-x64.zip.sha256 --repo "$env:GITHUB_REPOSITORY" --target "$env:GITHUB_SHA" --latest=false --title "MIL1N Windows Studio 1.0.1" --notes "Icon-only update, including window and executable icon. Standalone Windows x64 companion: diagnostics, gaming comparisons, read-only startup list, visual profiles with preview, and local recovery. RU/EN and light/dark. Original Win11 Tweaker unchanged. Extract ZIP and launch MIL1N Windows Studio.exe."
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          gh release view $tag --repo "$env:GITHUB_REPOSITORY" --json url,assets
